@@ -2,13 +2,13 @@
 
 Lighting for 2D pixel art scenes. You bring the art; Heavenloom adds the time of day, lamps, shadows, sun shafts, drifting clouds and light falling through leaves. A scene is plain JSON and renders the same on iOS, on the web and headlessly in Node.
 
-| The art on its own                                              | With Heavenloom, 12:00                                                            | With Heavenloom, 23:00                                                                           |
+| Without Heavenloom                                              | Heavenloom at 12:00                                                               | Heavenloom at 23:00                                                                              |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | ![A ruined library, evenly lit](docs/images/library-before.png) | ![Sun falls through the broken roof onto the floor](docs/images/library-noon.png) | ![Moonlight comes in from the window and the hero casts a shadow](docs/images/library-night.png) |
 
 _The same painting and the same hero in all three. The beams, the dust, the light on the floor and the shadow are drawn at runtime._
 
-| The art on its own                                                | With Heavenloom, 22:00                                                             |
+| Without Heavenloom                                                | Heavenloom at 22:00                                                                |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | ![A night market without lighting](docs/images/market-before.png) | ![The market glows and the light sways with the lanterns](docs/images/market.webp) |
 
