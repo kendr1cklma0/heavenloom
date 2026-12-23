@@ -4,4 +4,4 @@ dist/
 .DS_Store
 /*.png
 .godot/
-godot/scenes/**/*.import
+godot/**/*.import

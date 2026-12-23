@@ -12,7 +12,7 @@ Open this folder in Godot and press F5. The left and right arrows walk, the up a
 
 ## Add it to your game
 
-1. Copy `addons/heavenloom` into the `addons` folder of your project. There is no plugin to enable.
+1. Copy `addons/heavenloom` into the `addons` folder of your project. There is no plugin to enable. `addons/heavenloom/example/example.tscn` shows a small scene.
 2. Copy a scene folder into your project: a `scene.json` with its PNGs next to it. The [tutorial](../docs/tutorial.md) makes one step by step.
 3. Add a **HeavenloomScene** node and choose the `scene.json` as its **Scene File**. The lit scene shows up in the editor right away.
 4. Scale the node to zoom. One unit is one pixel of the art.
@@ -53,7 +53,7 @@ Everything in the [scene format](../docs/scene-format.md):
 
 ![A street corner from morning to night, with sun through the leaves and drifting clouds](../docs/images/godot-street.webp)
 
-_The street scene in the demo uses clouds, leaves and a height image. Its art is MIT, so you can copy it._
+_The street in `addons/heavenloom/example` uses clouds, leaves and a height image. Its art is MIT, so you can copy it._
 
 ## Known differences
 
@@ -68,4 +68,4 @@ All three scenes run at more than 600 frames per second in a 1280 × 720 window 
 
 ## License
 
-The addon and the street scene are [MIT](addons/heavenloom/LICENSE). The paintings in `scenes/library` and `scenes/market` are not; see [their terms](scenes/ART-LICENSE.md).
+The addon and its example are [MIT](addons/heavenloom/LICENSE). The paintings in `scenes` are not; see [their terms](scenes/ART-LICENSE.md).

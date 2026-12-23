@@ -8,7 +8,7 @@ const GRAVITY := 520.0
 const PLACES := {
 	"Library": "res://scenes/library/scene.json",
 	"Night market": "res://scenes/market/scene.json",
-	"Street": "res://scenes/street/scene.json",
+	"Street": "res://addons/heavenloom/example/scene.json",
 }
 
 @onready var stage: HeavenloomScene = $Stage
