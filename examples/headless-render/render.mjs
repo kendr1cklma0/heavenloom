@@ -1,18 +1,18 @@
 // Renders one example scene at several hours into one PNG.
 // Needs Node only: no browser, no React and no GPU.
-//   node examples/headless-render/render.mjs [street|library|market] [output.png] [scale]
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+//   node examples/headless-render/render.mjs [street|folder in shared/] [output.png] [scale]
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parseScene, resolveFrame } from 'heavenloom';
 import { renderCanvasKitFrame } from 'heavenloom/canvaskit';
 import { createImages, createScene } from '../shared/street.mjs';
 
-const HOURS = { street: [12, 18, 22], library: [7, 12, 17.5, 23], market: [12, 18, 22] };
 const [name = 'street', output = `${name}.png`, scaleText = '2'] = process.argv.slice(2);
-const hours = HOURS[name];
+const folder = new URL(`../shared/${name}/`, import.meta.url);
+const hours = name === 'library' ? [7, 12, 17.5, 23] : [12, 18, 22];
 const scale = Number(scaleText);
-if (!hours || !(scale > 0))
-  throw new Error(`Usage: render.mjs [${Object.keys(HOURS).join('|')}] [output.png] [scale]`);
+if (!(name === 'street' || existsSync(folder)) || !(scale > 0))
+  throw new Error('Usage: render.mjs [street or a folder in examples/shared] [output.png] [scale]');
 
 const require = createRequire(import.meta.url);
 const ck = await require('canvaskit-wasm')({
@@ -38,7 +38,7 @@ function drawn() {
 }
 
 /** The others are a scene.json next to one PNG per image name. */
-function painted(folder) {
+function painted() {
   const images = {};
   for (const file of readdirSync(folder))
     if (file.endsWith('.png'))
@@ -46,8 +46,7 @@ function painted(folder) {
   return { text: readFileSync(new URL('scene.json', folder), 'utf8'), images };
 }
 
-const { text, images } =
-  name === 'street' ? drawn() : painted(new URL(`../shared/${name}/`, import.meta.url));
+const { text, images } = name === 'street' ? drawn() : painted();
 // parseScene checks the JSON and names the exact bad field.
 const scene = parseScene(text);
 const width = Math.round(scene.size.width * scale);

@@ -5,7 +5,15 @@ import { defineConfig } from 'vite';
 const extensions = ['.web.tsx', '.web.ts', '.web.js', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'];
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      // Vite only watches this folder. Notice new scenes in ../shared as well.
+      name: 'watch-shared-scenes',
+      configureServer: (server) =>
+        void server.watcher.add(fileURLToPath(new URL('../shared', import.meta.url))),
+    },
+  ],
   // React Native Skia was written for Metro, so Vite needs a few hints: use
   // the web build of React Native, prefer *.web.js files, and provide `global`.
   define: { global: 'globalThis' },
@@ -28,7 +36,11 @@ export default defineConfig({
     dedupe: ['heavenloom', 'react', 'react-dom', 'react-native-web', '@shopify/react-native-skia'],
   },
   // The shared scenes sit next to this folder.
-  server: { fs: { allow: ['../..'] } },
+  server: {
+    fs: { allow: ['../..'] },
+    // Read a scene once the editor has finished saving it.
+    watch: { awaitWriteFinish: { stabilityThreshold: 120, pollInterval: 30 } },
+  },
   build: { target: 'es2022' },
   // `vite dev` bundles dependencies separately and needs the same file order.
   optimizeDeps: { rolldownOptions: { resolve: { extensions } } },

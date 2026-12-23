@@ -1,7 +1,5 @@
 import { AlphaType, ColorType, Skia, type SkImage } from '@shopify/react-native-skia';
 import { parseScene, type Scene } from 'heavenloom';
-import library from '../../shared/library/scene.json?raw';
-import market from '../../shared/market/scene.json?raw';
 import { createImages, createScene } from '../../shared/street.mjs';
 
 export interface Example {
@@ -24,6 +22,13 @@ function withoutLighting(scene: Scene): Scene {
   };
 }
 
+// Every folder in shared/ with a scene.json gets a button, so a new folder is
+// all it takes to see your own scene. Saving a file reloads the page.
+const texts = import.meta.glob<string>('../../shared/*/scene.json', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 const files = import.meta.glob<string>('../../shared/*/*.png', {
   query: '?url',
   import: 'default',
@@ -32,6 +37,7 @@ const files = import.meta.glob<string>('../../shared/*/*.png', {
 
 /** A painted scene: scene.json next to one PNG per image name. */
 async function painted(folder: string, text: string): Promise<Example> {
+  const scene = parseScene(text);
   const images: Record<string, SkImage> = {};
   const prefix = `../../shared/${folder}/`;
   await Promise.all(
@@ -44,7 +50,10 @@ async function painted(folder: string, text: string): Promise<Example> {
         )!;
       }),
   );
-  const scene = parseScene(text);
+  for (const asset of Object.values(scene.assets))
+    for (const { image, emissiveImage = image } of asset.frames)
+      for (const key of [image, emissiveImage])
+        if (!images[key]) throw new Error(`There is no ${key}.png next to scene.json.`);
   return { scene, unlit: withoutLighting(scene), images, zoom: 2 };
 }
 
@@ -63,7 +72,11 @@ function drawn(): Example {
 }
 
 export const EXAMPLES: Record<string, () => Promise<Example>> = {
-  Library: () => painted('library', library),
-  'Night market': () => painted('market', market),
-  Street: async () => drawn(),
+  ...Object.fromEntries(
+    Object.entries(texts).map(([path, text]) => {
+      const folder = path.split('/').at(-2)!;
+      return [folder, () => painted(folder, text)];
+    }),
+  ),
+  street: async () => drawn(),
 };

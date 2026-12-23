@@ -25,10 +25,13 @@ npm install
 npm run dev
 ```
 
-**headless-render** writes one scene at several hours to a PNG. It runs in Node without a browser. The painted scenes take a minute or two, because this renderer uses the CPU.
+Every folder in `shared/` with a `scene.json` and its PNGs gets a button there, so this is also the quickest way to see your own scene. The [tutorial](../docs/tutorial.md) builds one from nothing.
+
+**headless-render** writes one scene from `shared/` at several hours to a PNG. It runs in Node without a browser. The painted scenes take a minute or two, because this renderer uses the CPU.
 
 ```sh
 npm run example
 npm run example -- library
 npm run example -- market market.png 1
+npm run example -- my-scene
 ```

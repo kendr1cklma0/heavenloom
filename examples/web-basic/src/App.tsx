@@ -3,10 +3,13 @@ import { HeavenloomCanvas } from 'heavenloom/skia';
 import { EXAMPLES, type Example } from './scenes';
 
 const names = Object.keys(EXAMPLES);
+/** The address remembers the scene, so a reload stays on it. */
+const remembered = decodeURIComponent(location.hash.slice(1));
 
 export function App() {
-  const [name, setName] = useState(names[0]);
+  const [name, setName] = useState(names.includes(remembered) ? remembered : names[0]);
   const [example, setExample] = useState<Example>();
+  const [problem, setProblem] = useState('');
   const [timeMs, setTimeMs] = useState(0);
   const [hour, setHour] = useState(16);
   const [lit, setLit] = useState(true);
@@ -14,11 +17,16 @@ export function App() {
   // The example is kept in state because the renderer caches by identity.
   useEffect(() => {
     let current = true;
-    EXAMPLES[name]().then((loaded) => {
-      if (!current) return;
-      setExample(loaded);
-      setHour(loaded.scene.hour);
-    });
+    history.replaceState(null, '', `#${name}`);
+    EXAMPLES[name]().then(
+      (loaded) => {
+        if (!current) return;
+        setProblem('');
+        setExample(loaded);
+        setHour(loaded.scene.hour);
+      },
+      (error) => current && setProblem(String(error.message ?? error)),
+    );
     return () => {
       current = false;
     };
@@ -32,18 +40,28 @@ export function App() {
     return () => cancelAnimationFrame(request);
   }, []);
 
-  if (!example) return null;
+  const nav = (
+    <nav>
+      {names.map((item) => (
+        <button key={item} aria-pressed={item === name} onClick={() => setName(item)}>
+          {item}
+        </button>
+      ))}
+    </nav>
+  );
+  if (problem)
+    return (
+      <>
+        {nav}
+        <p role="alert">{problem}</p>
+      </>
+    );
+  if (!example) return nav;
   const { scene, unlit, images, zoom } = example;
   const minutes = String(Math.round((hour % 1) * 60)).padStart(2, '0');
   return (
     <>
-      <nav>
-        {names.map((item) => (
-          <button key={item} aria-pressed={item === name} onClick={() => setName(item)}>
-            {item}
-          </button>
-        ))}
-      </nav>
+      {nav}
       <HeavenloomCanvas
         scene={lit ? scene : unlit}
         images={images}

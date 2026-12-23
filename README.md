@@ -14,6 +14,8 @@ _The same painting and the same hero in all three. The beams, the dust, the ligh
 
 _The lanterns sway in both versions. With Heavenloom, their light moves with them._
 
+**New here? [Light your first scene](docs/tutorial.md)**, step by step with a picture for each step.
+
 Both scenes run in the browser, with a slider for the hour and a switch that turns the lighting off: see [`examples`](examples).
 
 > **Alpha.** The scene format is versioned and old scenes are tested to keep their pixels, but function names may still change before 1.0.
@@ -159,7 +161,7 @@ No normal maps are needed.
 
 ## Limits
 
-Heavenloom lights one framed scene, such as a room, a street, a battle backdrop or a title screen. It is not a game engine.
+Heavenloom lights one framed scene, such as a room, a street, a battle backdrop or a title screen. It is not a game engine, but it can work next to one: see [Phaser, Godot, Unity and others](docs/game-engines.md).
 
 - Fixed frame: no camera and no scrolling map.
 - Side view. There is no top-down mode, and water does not reflect the scene.
