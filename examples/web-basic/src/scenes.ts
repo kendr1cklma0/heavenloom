@@ -2,7 +2,7 @@ import { AlphaType, ColorType, Skia, type SkImage } from '@shopify/react-native-
 import { parseScene, type Scene } from 'heavenloom';
 import library from '../../shared/library/scene.json?raw';
 import market from '../../shared/market/scene.json?raw';
-import { createImages, createScene } from '../../shared/street.js';
+import { createImages, createScene } from '../../shared/street.mjs';
 
 export interface Example {
   scene: Scene;

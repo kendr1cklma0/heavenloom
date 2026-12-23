@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parseScene, resolveFrame } from 'heavenloom';
 import { renderCanvasKitFrame } from 'heavenloom/canvaskit';
-import { createImages, createScene } from '../shared/street.js';
+import { createImages, createScene } from '../shared/street.mjs';
 
 const HOURS = { street: [12, 18, 22], library: [7, 12, 17.5, 23], market: [12, 18, 22] };
 const [name = 'street', output = `${name}.png`, scaleText = '2'] = process.argv.slice(2);

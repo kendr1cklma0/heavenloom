@@ -9,4 +9,4 @@ Copyright (c) 2026 Noxu Studio. All rights reserved, with these exceptions:
 
 Please do not use them in another project, and do not redistribute or sell them on their own.
 
-Everything else here is MIT, including both `scene.json` files and [`street.js`](street.js), which draws its own art. Start from the street if you want an example you can copy freely.
+Everything else here is MIT, including both `scene.json` files and [`street.mjs`](street.mjs), which draws its own art. Start from the street if you want an example you can copy freely.

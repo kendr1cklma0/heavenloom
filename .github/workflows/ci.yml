@@ -9,8 +9,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -20,15 +20,15 @@ jobs:
       - run: npm pack
       - name: Render the examples from the packed package
         run: |
-          mkdir ../consumer && cp -r examples/shared examples/headless-render ../consumer/
-          cd ../consumer && npm init -y > /dev/null
+          mkdir "$RUNNER_TEMP/consumer" && cp -r examples/shared examples/headless-render "$RUNNER_TEMP/consumer/"
+          cd "$RUNNER_TEMP/consumer" && npm init -y > /dev/null
           npm install --legacy-peer-deps "$GITHUB_WORKSPACE"/heavenloom-*.tgz canvaskit-wasm@0.41.0
           node headless-render/render.mjs street
           node headless-render/render.mjs market market.png 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: examples
-          path: ../consumer/*.png
+          path: ${{ runner.temp }}/consumer/*.png
       - name: Build the web example
         run: npm ci && npm run build
         working-directory: examples/web-basic

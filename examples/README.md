@@ -2,11 +2,11 @@
 
 Three scenes live in [`shared/`](shared):
 
-| Scene        | Shows                                                                                              | Files                                                                 |
-| ------------ | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Library      | Sun and moon through a broken roof and a side window, dust, a hero who casts a shadow in the light | One painting and a light mask                                         |
-| Night market | Lanterns that sway and carry their light with them, windows that light up at dusk                  | Painted layers for day, dusk and night                                |
-| Street       | A lamp, a tree with sun through its leaves                                                         | None: [`shared/street.js`](shared/street.js) draws everything in code |
+| Scene        | Shows                                                                                              | Files                                                                   |
+| ------------ | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Library      | Sun and moon through a broken roof and a side window, dust, a hero who casts a shadow in the light | One painting and a light mask                                           |
+| Night market | Lanterns that sway and carry their light with them, windows that light up at dusk                  | Painted layers for day, dusk and night                                  |
+| Street       | A lamp, a tree with sun through its leaves                                                         | None: [`shared/street.mjs`](shared/street.mjs) draws everything in code |
 
 The street is a good first file to read. Its code and art are both MIT. The paintings of the other two have [their own terms](shared/ART-LICENSE.md).
 
