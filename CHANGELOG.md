@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Heavenloom for Godot 4: an experimental addon that opens the same scenes. See `godot/`.
+- Heavenloom for Godot 4: an experimental addon that opens the same scenes, with clouds, leaf light and height images. See `godot/`.
 
 ## 0.1.0
 

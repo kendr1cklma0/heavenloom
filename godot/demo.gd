@@ -8,6 +8,7 @@ const GRAVITY := 520.0
 const PLACES := {
 	"Library": "res://scenes/library/scene.json",
 	"Night market": "res://scenes/market/scene.json",
+	"Street": "res://scenes/street/scene.json",
 }
 
 @onready var stage: HeavenloomScene = $Stage
@@ -34,6 +35,9 @@ func _enter(place: String) -> void:
 	place_button.text = place
 	stage.scene_file = PLACES[place]
 	stage.hour = -1.0
+	# Whole zoom steps keep every pixel square.
+	stage.scale = Vector2.ONE * floorf(720.0 / stage.size.y)
+	get_window().content_scale_size = Vector2i(stage.size * stage.scale)
 	body.position = stage.instance_position("hero")
 	body.velocity = Vector2.ZERO
 	floor_y = body.position.y

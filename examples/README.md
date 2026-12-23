@@ -1,6 +1,6 @@
 # Examples
 
-The example for Godot is a project of its own in [`godot/`](../godot/README.md).
+The example for Godot is a project of its own in [`godot/`](../godot/README.md). It has the same scenes, and its street adds clouds and a height image.
 
 Three scenes live in [`shared/`](shared):
 

@@ -7,14 +7,15 @@ func _ready() -> void:
 	add_child(demo)
 	var stage: HeavenloomScene = demo.stage
 	Input.action_press("ui_right")
-	for case in [["Library", 12.0], ["Library", 16.0], ["Library", 22.0], ["Night market", 12.0], ["Night market", 22.0]]:
-		if demo.place_button.text != case[0]:
+	for case in [["Library", 12.0], ["Library", 16.0], ["Library", 22.0], ["Night market", 12.0], ["Night market", 22.0], ["Street", 12.0], ["Street", 22.0]]:
+		while demo.place_button.text != case[0]:
 			demo._next_place()
 		var hour: float = case[1]
 		demo.slider.value = hour
 		var views: Array = [get_viewport(), stage._albedo, stage._shadows, stage._mask, stage._casters]
-		if stage._opening_view:
-			views.append(stage._opening_view)
+		for view: Viewport in [stage._opening_view, stage._relief]:
+			if view:
+				views.append(view)
 		for view: Viewport in views:
 			RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(), true)
 		for i in 200:

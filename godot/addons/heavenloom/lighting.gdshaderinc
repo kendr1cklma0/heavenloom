@@ -76,6 +76,10 @@ vec3 graded(vec3 color) {
 }
 #endif
 
+#ifdef SKY
+#include "sky_cover.gdshaderinc"
+#endif
+
 vec4 mask_at(vec2 p) {
 	if (p.x < 0.0 || p.y < 0.0 || p.x >= scene_size.x || p.y >= scene_size.y) {
 		return vec4(0.0);
@@ -165,6 +169,9 @@ vec4 shade(vec2 p) {
 	float sky_coverage = 0.0;
 	float beam_energy = 0.0;
 #endif
+#ifdef SKY
+	vec3 leaf_light = vec3(0.0);
+#endif
 	for (int i = 0; i < light_count; i++) {
 		float receives = reaches(i, index);
 #ifdef ROOMS
@@ -181,6 +188,10 @@ vec4 shade(vec2 p) {
 			continue;
 		}
 		vec3 radiance = colors[i].rgb * lights[i].w;
+#ifdef SKY
+		vec3 spots;
+		vec4 cover = sky_cover_at(center, index + 1.0, sprite, i, scene_size, spots);
+#endif
 		vec2 delta = p - lights[i].xy;
 		bool directional = directions[i].z > 0.5;
 		float dist = length(delta);
@@ -206,7 +217,11 @@ vec4 shade(vec2 p) {
 		illumination += (bounce_at(p, bounce_plane0[i], bounce_color0[i])
 				+ bounce_at(p, bounce_plane1[i], bounce_color1[i])) * receives * kept;
 		if (actor && aperture) {
+#ifdef SKY
+			beam_energy += lights[i].w * dot(cover.rgb, vec3(1.0 / 3.0)) * falloff * receives;
+#else
 			beam_energy += lights[i].w * falloff * receives;
+#endif
 		}
 #endif
 		float rim = 0.0;
@@ -214,8 +229,13 @@ vec4 shade(vec2 p) {
 			vec4 neighbor = mask_at(floor(center + toward * 1.6) + 0.5);
 			rim = abs(neighbor.b - m.b) > 0.001 ? rim_amount * (behind ? 1.5 : 0.25) : 0.0;
 		}
-		illumination += radiance * falloff * receives * (visibility * body + rim);
 		float open = max(receives, 1.0 - m.a);
+#ifdef SKY
+		leaf_light += radiance * spots * falloff * receives * (visibility * body + rim);
+		halo += radiance * cover.w * cover_links[i].z * 0.12 * shaft_visibility * open;
+		radiance *= cover.rgb;
+#endif
+		illumination += radiance * falloff * receives * (visibility * body + rim);
 #ifdef ROOMS
 		if (aperture) {
 			float mote = dust_mote(center, apertures[i].z, apertures[i].w) * opening.g;
@@ -247,7 +267,8 @@ vec4 shade(vec2 p) {
 #endif
 	color = max(color, glow) + glow * 0.5;
 	color = (color + halo) * post.z;
-	color *= 1.0 - post.x * smoothstep(0.35, 0.85, length((p / scene_size - 0.5) * vec2(1.0, 0.8)));
+	float vignette = 1.0 - post.x * smoothstep(0.35, 0.85, length((p / scene_size - 0.5) * vec2(1.0, 0.8)));
+	color *= vignette;
 	float halo_alpha = clamp(max(halo.r, max(halo.g, halo.b)) * post.z, 0.0, 1.0);
 	float alpha = base.a + halo_alpha * (1.0 - base.a);
 	vec3 straight = color / max(alpha, 0.00001);
@@ -259,6 +280,9 @@ vec4 shade(vec2 p) {
 		float excess = max(0.0, peak - 0.72);
 		color = straight * ((min(peak, 0.72) + 0.21 * excess / (0.21 + excess)) / max(peak, 0.00001)) * alpha;
 	}
+#endif
+#ifdef SKY
+	color = with_spots(color, base.rgb, leaf_light * post.z * vignette, alpha);
 #endif
 	color = max(color, glow);
 #ifdef ROOMS

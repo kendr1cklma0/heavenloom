@@ -10,8 +10,12 @@ const MASK := preload("mask.gdshader")
 const GROUND_SHADOW := preload("ground_shadow.gdshader")
 const FRONT_SHADOW := preload("front_shadow.gdshader")
 const OPENING := preload("opening.gdshader")
+const RELIEF := preload("relief.gdshader")
+## Only the features a scene uses are part of its shader.
 const LIGHTING := preload("lighting.gdshader")
 const LIGHTING_ROOMS := preload("lighting_rooms.gdshader")
+const LIGHTING_SKY := preload("lighting_sky.gdshader")
+const LIGHTING_ROOMS_SKY := preload("lighting_rooms_sky.gdshader")
 
 ## A scene.json with its PNGs next to it. Setting it opens the scene.
 @export_file("*.json") var scene_file := "":
@@ -45,6 +49,10 @@ var _opening_view: SubViewport
 var _opening_quads: Array[Sprite2D] = []
 var _opening_key := []
 var _pixels := {}
+var _relief: SubViewport
+var _relief_material: ShaderMaterial
+var _relief_key := []
+var _covered := false
 
 
 func _ready() -> void:
@@ -76,8 +84,8 @@ func _open() -> void:
 	size = Vector2(_scene.size.width, _scene.size.height)
 	for instance: Dictionary in _scene.instances:
 		_instances[instance.id] = instance
-	_warn_about_missing_features()
 	_openings = HeavenloomOpenings.new(_scene)
+	_covered = not HeavenloomSkyCover.sources(_scene).is_empty()
 	_rooms = _scene.has("lightMask") or not _openings.list.is_empty() or _is_graded()
 	_build()
 	refresh()
@@ -112,17 +120,24 @@ func refresh() -> void:
 	frame = HeavenloomFrame.resolve(_scene, time_ms, current_hour())
 	var post: Dictionary = _scene.get("post", {})
 	_update_layers()
+	if _relief:
+		_update_relief()
 	_update_openings()
 	_update_lights(post, _update_shadows(post))
 	if _rooms:
 		_update_rooms(post)
+	if _covered:
+		_update_sky_cover()
 
 
 func _clear() -> void:
-	for child: Node in [_albedo, _shadows, _output, _opening_view]:
+	for child: Node in [_albedo, _relief, _shadows, _output, _opening_view]:
 		if child:
 			child.queue_free()
 	_albedo = null
+	_relief = null
+	_relief_material = null
+	_relief_key = []
 	_shadows = null
 	_output = null
 	_opening_view = null
@@ -149,11 +164,18 @@ func _build() -> void:
 	_shadows.add_child(_mask)
 	_shadows.add_child(_casters)
 	_shadows.add_child(_quad(null, Rect2(Vector2.ZERO, size * 2.0)))
-	add_child(_albedo)
 	add_child(_shadows)
+	if _scene.has("relief"):
+		_build_relief()
+	else:
+		add_child(_albedo)
 	var mat := ShaderMaterial.new()
-	mat.shader = LIGHTING_ROOMS if _rooms else LIGHTING
-	mat.set_shader_parameter("albedo", _albedo.get_texture())
+	if _covered:
+		mat.shader = LIGHTING_ROOMS_SKY if _rooms else LIGHTING_SKY
+		mat.set_shader_parameter("canopy_area", HeavenloomSkyCover.area_texture(_scene))
+	else:
+		mat.shader = LIGHTING_ROOMS if _rooms else LIGHTING
+	mat.set_shader_parameter("albedo", (_relief if _relief else _albedo).get_texture())
 	mat.set_shader_parameter("mask", _mask.get_texture())
 	mat.set_shader_parameter("shadow_map", _shadows.get_texture())
 	mat.set_shader_parameter("scene_size", size)
@@ -163,6 +185,18 @@ func _build() -> void:
 	_output = _quad(mat, Rect2(Vector2.ZERO, size))
 	add_child(_output)
 	move_child(_output, 0)
+
+
+func _build_relief() -> void:
+	_relief = _viewport(size)
+	_relief.add_child(_albedo)
+	_relief_material = ShaderMaterial.new()
+	_relief_material.shader = RELIEF
+	_relief_material.set_shader_parameter("albedo", _albedo.get_texture())
+	_relief_material.set_shader_parameter("relief", _texture(_scene.relief.image))
+	_relief_material.set_shader_parameter("scene_size", size)
+	_relief.add_child(_quad(_relief_material, Rect2(Vector2.ZERO, size)))
+	add_child(_relief)
 
 
 func _build_openings() -> void:
@@ -218,6 +252,20 @@ func _update_openings() -> void:
 		for field: String in values:
 			mat.set_shader_parameter(field, values[field])
 	_opening_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Lights the painting again, only when the hour or a layer has changed.
+func _update_relief() -> void:
+	var values := HeavenloomRelief.uniforms(_scene.relief, current_hour(), size)
+	var key := [values]
+	for item: Dictionary in frame.draws:
+		key.append([item.image, item.region, item.rect, item.flip, item.blend])
+	if key == _relief_key:
+		return
+	_relief_key = key
+	for field: String in values:
+		_relief_material.set_shader_parameter(field, values[field])
+	_relief.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _update_layers() -> void:
@@ -452,6 +500,22 @@ func _update_rooms(post: Dictionary) -> void:
 	mat.set_shader_parameter("clock", maxf(0.0, time_ms) / 1000.0)
 
 
+func _update_sky_cover() -> void:
+	var selected := _active_lights()
+	var values := _light_arrays(["cover_links", "cover_color0", "cover_color1"])
+	for i in selected.size():
+		var covers: Array = selected[i].covers
+		for slot in covers.size():
+			var share: Vector4 = covers[slot]
+			values.cover_links[i][slot] = share.w
+			values["cover_color%d" % slot][i] = share
+		values.cover_links[i].z = float(selected[i].directional and selected[i].opening.is_empty())
+	values.merge(HeavenloomSkyCover.uniforms(frame.covers, frame.draws, time_ms))
+	var mat: ShaderMaterial = _output.material
+	for field: String in values:
+		mat.set_shader_parameter(field, values[field])
+
+
 func _is_graded() -> bool:
 	var post: Dictionary = _scene.get("post", {})
 	for field in ["contrast", "saturation"]:
@@ -503,15 +567,3 @@ func _painted_reach(at: Vector2, obeys_darkness: bool) -> float:
 
 func _vector4(rect: Rect2) -> Vector4:
 	return Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y)
-
-
-func _warn_about_missing_features() -> void:
-	var missing: Array[String] = []
-	if _scene.has("relief"):
-		missing.append("relief")
-	for light: Dictionary in _scene.lights:
-		for key in ["clouds", "canopy"]:
-			if light.has(key):
-				missing.append("%s on %s" % [key, light.id])
-	if missing:
-		push_warning("Heavenloom: not in the Godot version yet: " + ", ".join(missing))

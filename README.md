@@ -171,13 +171,13 @@ Heavenloom lights one framed scene, such as a room, a street, a battle backdrop 
 - 255 visible sprites and layers per scene.
 - Sizes are in pixels and sprites scale by whole numbers.
 
-| Platform | Status                                                             |
-| -------- | ------------------------------------------------------------------ |
-| Web      | Works, needs WebGL                                                 |
-| iOS      | Works with React Native Skia and Reanimated 4                      |
-| Android  | Not tested                                                         |
-| Node     | Works, CPU rendering                                               |
-| Godot 4  | Experimental, see [what is missing](godot/README.md#not-there-yet) |
+| Platform | Status                                                                   |
+| -------- | ------------------------------------------------------------------------ |
+| Web      | Works, needs WebGL                                                       |
+| iOS      | Works with React Native Skia and Reanimated 4                            |
+| Android  | Not tested                                                               |
+| Node     | Works, CPU rendering                                                     |
+| Godot 4  | Experimental, see [known differences](godot/README.md#known-differences) |
 
 ## Contributing
 

@@ -1,0 +1,540 @@
+{
+  "heavenloom": 1,
+  "id": "street-corner",
+  "size": {
+    "width": 256,
+    "height": 144
+  },
+  "hour": 12,
+  "ambient": {
+    "day": {
+      "color": "#ffffff",
+      "intensity": 0.72
+    },
+    "dusk": {
+      "color": "#e2b3a6",
+      "intensity": 0.62
+    },
+    "night": {
+      "color": "#8199d6",
+      "intensity": 0.4
+    }
+  },
+  "assets": {
+    "sky-day": {
+      "sourceSize": {
+        "width": 256,
+        "height": 144
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "sky-day",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 144
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "sky-dusk": {
+      "sourceSize": {
+        "width": 256,
+        "height": 144
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "sky-dusk",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 144
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "sky-night": {
+      "sourceSize": {
+        "width": 256,
+        "height": 144
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "sky-night",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 144
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "hills": {
+      "sourceSize": {
+        "width": 256,
+        "height": 144
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "hills",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 144
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "street": {
+      "sourceSize": {
+        "width": 256,
+        "height": 144
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "street",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 144
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000,
+          "anchors": {
+            "window": {
+              "x": 33,
+              "y": 61
+            }
+          }
+        }
+      ]
+    },
+    "tree": {
+      "sourceSize": {
+        "width": 256,
+        "height": 144
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "tree",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 144
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "lamp": {
+      "sourceSize": {
+        "width": 24,
+        "height": 74
+      },
+      "pivot": {
+        "x": 12,
+        "y": 74
+      },
+      "frames": [
+        {
+          "image": "lamp",
+          "emissiveImage": "lamp-glow",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 24,
+            "height": 74
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000,
+          "anchors": {
+            "flame": {
+              "x": 12,
+              "y": 17
+            }
+          }
+        }
+      ]
+    },
+    "walker": {
+      "sourceSize": {
+        "width": 24,
+        "height": 42
+      },
+      "pivot": {
+        "x": 12,
+        "y": 42
+      },
+      "frames": [
+        {
+          "image": "walker",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 24,
+            "height": 42
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 700
+        },
+        {
+          "image": "walker",
+          "rect": {
+            "x": 24,
+            "y": 0,
+            "width": 24,
+            "height": 42
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 700
+        }
+      ]
+    },
+    "crate": {
+      "sourceSize": {
+        "width": 18,
+        "height": 16
+      },
+      "pivot": {
+        "x": 9,
+        "y": 16
+      },
+      "frames": [
+        {
+          "image": "crate",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 18,
+            "height": 16
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    }
+  },
+  "instances": [
+    {
+      "id": "sky-day",
+      "asset": "sky-day",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "time": "day",
+      "lit": false,
+      "castShadow": false
+    },
+    {
+      "id": "sky-dusk",
+      "asset": "sky-dusk",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "time": "dusk",
+      "lit": false,
+      "castShadow": false
+    },
+    {
+      "id": "sky-night",
+      "asset": "sky-night",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "time": "night",
+      "lit": false,
+      "castShadow": false
+    },
+    {
+      "id": "hills",
+      "asset": "hills",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "castShadow": false
+    },
+    {
+      "id": "street",
+      "asset": "street",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "castShadow": false
+    },
+    {
+      "id": "tree",
+      "asset": "tree",
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "castShadow": false
+    },
+    {
+      "id": "crate",
+      "asset": "crate",
+      "x": 196,
+      "y": 114,
+      "z": 4
+    },
+    {
+      "id": "lamp",
+      "asset": "lamp",
+      "x": 124,
+      "y": 116,
+      "z": 5
+    },
+    {
+      "id": "hero",
+      "asset": "walker",
+      "x": 160,
+      "y": 126,
+      "z": 6
+    }
+  ],
+  "lights": [
+    {
+      "id": "sun",
+      "type": "directional",
+      "color": "#ffe5b4",
+      "intensity": 0.45,
+      "softness": 0.5,
+      "angle": 290,
+      "elevation": 45,
+      "cycle": "sun",
+      "shadows": true,
+      "affects": [
+        "hills",
+        "street",
+        "tree",
+        "crate",
+        "lamp",
+        "hero"
+      ],
+      "canopy": {
+        "openness": 0.55,
+        "scale": 5,
+        "floorY": 104,
+        "area": {
+          "width": 256,
+          "height": 144,
+          "runs": [
+            26740,
+            140,
+            26996,
+            140,
+            27252,
+            140,
+            27508,
+            140,
+            27764,
+            140,
+            28020,
+            140,
+            28276,
+            140,
+            28532,
+            140,
+            28788,
+            140,
+            29044,
+            140,
+            29300,
+            140,
+            29556,
+            140,
+            29812,
+            140,
+            30068,
+            140,
+            30324,
+            140,
+            30580,
+            140,
+            30836,
+            140,
+            31092,
+            140,
+            31348,
+            140,
+            31604,
+            140,
+            31860,
+            140,
+            32116,
+            140,
+            32372,
+            140,
+            32628,
+            140,
+            32884,
+            140,
+            33140,
+            140,
+            33396,
+            140,
+            33652,
+            140,
+            33908,
+            140,
+            34164,
+            140,
+            34420,
+            140,
+            34676,
+            140,
+            34932,
+            140,
+            35188,
+            140,
+            35444,
+            140,
+            35700,
+            140,
+            35956,
+            140,
+            36212,
+            140,
+            36468,
+            140,
+            36724,
+            140
+          ]
+        }
+      },
+      "clouds": {
+        "coverage": 0.5,
+        "scale": 70,
+        "speed": 5,
+        "bands": 8,
+        "strength": 0.6,
+        "affects": [
+          "hills",
+          "street",
+          "hero",
+          "crate"
+        ]
+      }
+    },
+    {
+      "id": "moon",
+      "type": "directional",
+      "color": "#a9c0ff",
+      "intensity": 0.22,
+      "softness": 0.5,
+      "angle": 250,
+      "elevation": 50,
+      "cycle": "moon"
+    },
+    {
+      "id": "lamp-light",
+      "type": "point",
+      "instance": "lamp",
+      "anchor": "flame",
+      "color": "#ffb25c",
+      "intensity": 1.35,
+      "radius": 120,
+      "softness": 0.55,
+      "flicker": 0.12,
+      "time": "night",
+      "shadows": true,
+      "affects": [
+        "street",
+        "tree",
+        "crate",
+        "lamp",
+        "hero"
+      ]
+    },
+    {
+      "id": "window-light",
+      "type": "point",
+      "instance": "street",
+      "anchor": "window",
+      "color": "#ffc070",
+      "intensity": 0.8,
+      "radius": 44,
+      "softness": 0.6,
+      "time": "night"
+    }
+  ],
+  "post": {
+    "vignette": 0.15,
+    "rim": 0.6,
+    "shadowStrength": 0.6
+  },
+  "relief": {
+    "image": "relief",
+    "rise": "left",
+    "rays": 0.3,
+    "seed": 5
+  }
+}

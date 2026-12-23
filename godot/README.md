@@ -43,22 +43,29 @@ When you export your game, keep the export mode on **Export all resources in the
 
 ## What works
 
-Day, dusk and night, point lights with flicker and every light shape, sun and moon, cast shadows, rim light, light through roofs and windows with haze and dust, bounce from the floor, painted light masks and color grading.
+Everything in the [scene format](../docs/scene-format.md):
 
-The two example scenes were compared with the original renderer pixel by pixel at several hours of the day. The night market differs by at most 2 of 255 color steps. In the library, dust motes sit in other places and the patches of sun have a slightly different grain, because both come from a pattern that every graphics card computes a little differently.
+- Day, dusk and night, sun and moon, and point lights with flicker and every light shape.
+- Cast shadows, rim light, painted light masks and color grading.
+- Light through roofs and windows, with haze, dust and bounce from the floor.
+- Cloud shadows (`clouds`) and sunlight through leaves (`canopy`).
+- Paintings with a height image (`relief`), whose eaves and trees throw shadows that turn with the hour.
 
-## Not there yet
+![A street corner from morning to night, with sun through the leaves and drifting clouds](../docs/images/godot-street.webp)
 
-- Cloud shadows and light through leaves (`clouds`, `canopy`).
-- The height image (`relief`).
-- Where the shadows of two characters from the same light overlap, the overlap is a little darker than in the original.
+_The street scene in the demo uses clouds, leaves and a height image. Its art is MIT, so you can copy it._
 
-A scene that uses one of the first two still opens. Godot then prints a warning that names what is missing.
+## Known differences
+
+More than 50 pictures were compared with the original renderer pixel by pixel. Nearly all pixels are within 2 of 255 color steps. These are the exceptions:
+
+- Dust, the grain in a patch of sun, and the streaks in the air that come from a height image form a slightly different pattern. Every graphics card computes them a little differently.
+- Where the shadows of two characters from the same light overlap, the overlap is a little darker.
 
 ## Speed
 
-Both scenes run at more than 600 frames per second in a 536 × 720 window on a GeForce GTX 1080 Ti. The script takes 0.5 to 0.7 ms of each frame. `tools/speed.tscn` measures it on your computer.
+All three scenes run at more than 600 frames per second in a 1280 × 720 window on a GeForce GTX 1080 Ti. The script takes 0.5 to 0.7 ms of each frame. `tools/speed.tscn` measures it on your computer.
 
 ## License
 
-The addon is [MIT](addons/heavenloom/LICENSE). The paintings in `scenes` are not; see [their terms](scenes/ART-LICENSE.md).
+The addon and the street scene are [MIT](addons/heavenloom/LICENSE). The paintings in `scenes/library` and `scenes/market` are not; see [their terms](scenes/ART-LICENSE.md).

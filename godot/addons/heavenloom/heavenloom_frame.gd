@@ -43,10 +43,12 @@ static func resolve(scene: Dictionary, ms: float, hour: float) -> Dictionary:
 	for i in draws.size():
 		draws[i].owner = i + 1
 		by_id[draws[i].id] = draws[i]
+	var covers := _covers(scene, hour)
 	return {
 		"ambient": _ambient(scene.ambient, hour),
+		"covers": covers,
 		"draws": draws,
-		"lights": _lights(scene, by_id, ms, hour),
+		"lights": _lights(scene, by_id, ms, hour, covers),
 		"night": weights.night,
 		"sky": _sky_palette(hour),
 	}
@@ -136,14 +138,14 @@ static func _crossfade(draws: Array[Dictionary]) -> void:
 		start = end
 
 
-static func _lights(scene: Dictionary, by_id: Dictionary, ms: float, hour: float) -> Array[Dictionary]:
-	var shared_cycle := false
-	for instance: Dictionary in scene.instances:
-		if instance.get("time", "always") != "always":
-			shared_cycle = true
-	for light: Dictionary in scene.lights:
-		if light.has("opening"):
-			shared_cycle = true
+## With painted skies or openings, sun and moon keep to the hours of the paintings.
+static func _shares_cycle(scene: Dictionary) -> bool:
+	return scene.lights.any(func(light: Dictionary) -> bool: return light.has("opening")) \
+			or scene.instances.any(func(instance: Dictionary) -> bool: return instance.get("time", "always") != "always")
+
+
+static func _lights(scene: Dictionary, by_id: Dictionary, ms: float, hour: float, covers: Array) -> Array[Dictionary]:
+	var shared_cycle := _shares_cycle(scene)
 	var sky := _sky_light(scene, hour)
 	var lights: Array[Dictionary] = []
 	for light: Dictionary in scene.lights:
@@ -171,6 +173,7 @@ static func _lights(scene: Dictionary, by_id: Dictionary, ms: float, hour: float
 			"sky": light.get("sky", false),
 			"obeys_darkness": light.get("obeyDarkness", false),
 			"opening": {},
+			"covers": [],
 		}
 		match light.get("type", "point"):
 			"directional":
@@ -181,6 +184,8 @@ static func _lights(scene: Dictionary, by_id: Dictionary, ms: float, hour: float
 				resolved.front = false
 				resolved.sky = true
 				resolved.shafts = light.get("shafts", 0.0)
+				resolved.covers = covers.map(func(cover: Dictionary) -> Vector4:
+					return Vector4.ONE if cover.id == light.id else Vector4.ZERO)
 				if light.has("shaftOpening"):
 					if resolved.intensity > 0.0 and resolved.shafts > 0.0:
 						lights.append(_shafts(resolved, light.shaftOpening))
@@ -193,6 +198,10 @@ static func _lights(scene: Dictionary, by_id: Dictionary, ms: float, hour: float
 				resolved.front = false
 				resolved.sky = true
 				resolved.opening = light.opening
+				if light.opening.get("followSky", true):
+					var tinted: bool = light.opening.get("colorOverride", false)
+					resolved.covers = covers.map(func(cover: Dictionary) -> Vector4:
+						return Vector4.ONE * cover.share.w if tinted else cover.share)
 			"point":
 				if not by_id.has(light.instance) or not by_id[light.instance].anchors.has(light.anchor):
 					continue
@@ -203,6 +212,42 @@ static func _lights(scene: Dictionary, by_id: Dictionary, ms: float, hour: float
 				continue
 		lights.append(resolved)
 	return lights
+
+
+## Clouds and leaves in front of a sun or moon. "share" is how much of the light
+## in the whole sky comes from that source: red, green, blue and overall.
+static func _covers(scene: Dictionary, hour: float) -> Array[Dictionary]:
+	var covers: Array[Dictionary] = []
+	var sources := HeavenloomSkyCover.sources(scene)
+	if sources.is_empty():
+		return covers
+	var total := Vector4.ZERO
+	var by_source := {}
+	for light: Dictionary in scene.lights:
+		if light.get("type", "point") == "directional" and light.get("enabled", true) and light.get("cycle", "none") != "none":
+			var value := _directional(light, hour, true)
+			var strength: float = value.intensity * _time_weight(light.get("time", "always"), hour)
+			by_source[light.id] = Vector4(value.color.x, value.color.y, value.color.z, 1.0) * strength
+			total += by_source[light.id]
+	var floor_y := -1.0
+	for light: Dictionary in scene.lights:
+		if light.get("enabled", true) and light.has("opening") and light.opening.get("followSky", true) \
+				and not light.opening.planes.is_empty():
+			floor_y = light.opening.planes[0].y
+			break
+	for light: Dictionary in sources:
+		var shaft_planes: Array = light.get("shaftOpening", {}).get("planes", [])
+		var ground: float = floor_y if shaft_planes.is_empty() else shaft_planes[0].y
+		var canopy: Dictionary = light.get("canopy", {})
+		covers.append({
+			"id": light.id,
+			"angle": _directional(light, hour, _shares_cycle(scene)).angle,
+			"clouds": light.get("clouds", {}),
+			"canopy": canopy,
+			"floor_y": canopy.get("floorY", ground),
+			"share": by_source.get(light.id, Vector4.ZERO) / total.max(Vector4.ONE * 0.000001),
+		})
+	return covers
 
 
 static func _point_light(resolved: Dictionary, light: Dictionary, draw: Dictionary, ms: float, schedule: float) -> void:
@@ -305,14 +350,15 @@ static func _sky_direction(hour: float, sun: float, moon: float) -> float:
 
 ## Color of the sky seen through an opening, and how many stars.
 static func _sky_palette(hour: float) -> Dictionary:
-	var cycle := _sky_cycle(hour)
+	var cycle := sky_cycle(hour)
 	var day := clampf(cycle.sun / 0.85, 0.0, 1.0)
 	var daylight := Vector3(0.3, 0.55, 0.96).lerp(Vector3(1.0, 0.604, 0.29), cycle.warmth)
 	return {"color": Vector3(0.018, 0.035, 0.11).lerp(daylight, day),
 			"stars": (1.0 - day) * clampf(cycle.moon + cycle.twilight, 0.0, 1.0)}
 
 
-static func _sky_cycle(hour: float) -> Dictionary:
+## How strong sun, moon and twilight are, and how warm the sun looks.
+static func sky_cycle(hour: float) -> Dictionary:
 	var h := fposmod(hour, 24.0)
 	var night := h + 24.0 if h < 12.0 else h
 	var sun := smoothstep(5.5, 6.5, h) * (1.0 - smoothstep(17.5, 18.5, h)) \
@@ -343,7 +389,7 @@ static func _directional(light: Dictionary, hour: float, shared_cycle: bool) -> 
 			"intensity": light.intensity * arc,
 			"color": _mix(color, horizon, (1.0 - arc) * (0.65 if sun else 0.25)),
 		}
-	var weights := _sky_cycle(h)
+	var weights := sky_cycle(h)
 	var arc_phase := h - 12.0 if sun else (h if h < 12.0 else h - 24.0)
 	return {
 		"angle": light.get("angle", 270.0) + 42.0 * sin(arc_phase * PI / 12.0),

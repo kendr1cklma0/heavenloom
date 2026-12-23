@@ -1,6 +1,6 @@
 # Heavenloom for Godot
 
-Lighting for 2D pixel art scenes: time of day, lamps, cast shadows and sun through roofs and windows.
+Lighting for 2D pixel art scenes: time of day, lamps, cast shadows, drifting clouds, and sun through leaves, roofs and windows.
 
 Add a **HeavenloomScene** node and choose a Heavenloom `scene.json` as its **Scene File**. There is no plugin to enable.
 
