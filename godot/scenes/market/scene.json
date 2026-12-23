@@ -1,0 +1,743 @@
+{
+  "heavenloom": 1,
+  "id": "market",
+  "size": {
+    "width": 268,
+    "height": 360
+  },
+  "hour": 22,
+  "ambient": {
+    "day": {
+      "color": "#f2f5ff",
+      "intensity": 0.78
+    },
+    "dusk": {
+      "color": "#f3c4a6",
+      "intensity": 0.66
+    },
+    "night": {
+      "color": "#8c9fce",
+      "intensity": 0.36
+    }
+  },
+  "assets": {
+    "sky-day": {
+      "sourceSize": {
+        "width": 268,
+        "height": 360
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "sky-day",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 268,
+            "height": 360
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "sky-dusk": {
+      "sourceSize": {
+        "width": 268,
+        "height": 360
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "sky-dusk",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 268,
+            "height": 360
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "sky-night": {
+      "sourceSize": {
+        "width": 268,
+        "height": 360
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "sky-night",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 268,
+            "height": 360
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "ground": {
+      "sourceSize": {
+        "width": 268,
+        "height": 360
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "ground",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 268,
+            "height": 360
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "stalls": {
+      "sourceSize": {
+        "width": 268,
+        "height": 360
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "stalls-day",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 268,
+            "height": 360
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000,
+          "anchors": {
+            "window-left": {
+              "x": 33.5,
+              "y": 114.5
+            },
+            "window-middle": {
+              "x": 153.5,
+              "y": 125.5
+            },
+            "window-right": {
+              "x": 207.5,
+              "y": 103.5
+            },
+            "lantern-stall-1": {
+              "x": 41.5,
+              "y": 221.5
+            },
+            "lantern-stall-2": {
+              "x": 59.5,
+              "y": 225.5
+            },
+            "lantern-stall-3": {
+              "x": 76.5,
+              "y": 228.5
+            },
+            "lantern-stall-4": {
+              "x": 101.5,
+              "y": 226.5
+            },
+            "lantern-stall-5": {
+              "x": 122.5,
+              "y": 221.5
+            },
+            "lantern-middle-upper": {
+              "x": 142.5,
+              "y": 219.5
+            },
+            "lantern-middle-lower": {
+              "x": 142.5,
+              "y": 236.5
+            },
+            "lantern-right": {
+              "x": 258.5,
+              "y": 219.5
+            }
+          }
+        }
+      ]
+    },
+    "stalls-night": {
+      "sourceSize": {
+        "width": 268,
+        "height": 360
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": [
+        {
+          "image": "stalls-night",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 268,
+            "height": 360
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000
+        }
+      ]
+    },
+    "hero": {
+      "sourceSize": {
+        "width": 64,
+        "height": 96
+      },
+      "pivot": {
+        "x": 32,
+        "y": 86
+      },
+      "frames": [
+        {
+          "image": "hero",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 64,
+            "height": 96
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 1000,
+          "anchors": {
+            "foot": {
+              "x": 32,
+              "y": 86
+            }
+          }
+        }
+      ]
+    },
+    "lantern": {
+      "sourceSize": {
+        "width": 48,
+        "height": 64
+      },
+      "pivot": {
+        "x": 24,
+        "y": 8
+      },
+      "frames": [
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 24.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        },
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 48,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 23.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        },
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 96,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 22.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        },
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 144,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 23.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        },
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 192,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 24.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        },
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 240,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 25.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        },
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 288,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 26.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        },
+        {
+          "image": "lantern",
+          "emissiveImage": "lantern-glow",
+          "rect": {
+            "x": 336,
+            "y": 0,
+            "width": 48,
+            "height": 64
+          },
+          "trim": {
+            "x": 0,
+            "y": 0
+          },
+          "durationMs": 170,
+          "anchors": {
+            "flame": {
+              "x": 25.5,
+              "y": 29.5
+            },
+            "mount": {
+              "x": 24,
+              "y": 8
+            }
+          }
+        }
+      ]
+    }
+  },
+  "instances": [
+    {
+      "id": "sky-day",
+      "asset": "sky-day",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "time": "day",
+      "lit": false,
+      "castShadow": false
+    },
+    {
+      "id": "sky-dusk",
+      "asset": "sky-dusk",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "time": "dusk",
+      "lit": false,
+      "castShadow": false
+    },
+    {
+      "id": "sky-night",
+      "asset": "sky-night",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "time": "night",
+      "lit": false,
+      "castShadow": false
+    },
+    {
+      "id": "ground",
+      "asset": "ground",
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "castShadow": false
+    },
+    {
+      "id": "stalls",
+      "asset": "stalls",
+      "x": 0,
+      "y": 0,
+      "z": 4,
+      "castShadow": false
+    },
+    {
+      "id": "stalls-night",
+      "asset": "stalls-night",
+      "x": 0,
+      "y": 0,
+      "z": 5,
+      "time": "night",
+      "castShadow": false
+    },
+    {
+      "id": "hero",
+      "asset": "hero",
+      "x": 92,
+      "y": 338,
+      "z": 10,
+      "castShadow": true
+    },
+    {
+      "id": "lantern-1",
+      "asset": "lantern",
+      "x": 24,
+      "y": 203,
+      "z": 20,
+      "offsetMs": 0,
+      "castShadow": false
+    },
+    {
+      "id": "lantern-2",
+      "asset": "lantern",
+      "x": 124,
+      "y": 203,
+      "z": 20,
+      "offsetMs": 510,
+      "castShadow": false
+    },
+    {
+      "id": "lantern-3",
+      "asset": "lantern",
+      "x": 178,
+      "y": 203,
+      "z": 20,
+      "offsetMs": 850,
+      "castShadow": false
+    },
+    {
+      "id": "lantern-4",
+      "asset": "lantern",
+      "x": 246,
+      "y": 141,
+      "z": 20,
+      "offsetMs": 1190,
+      "castShadow": false
+    }
+  ],
+  "lights": [
+    {
+      "id": "sun",
+      "type": "directional",
+      "cycle": "sun",
+      "color": "#fff2d9",
+      "intensity": 0.4,
+      "angle": 270,
+      "elevation": 48,
+      "softness": 0.35,
+      "shadows": true
+    },
+    {
+      "id": "moon",
+      "type": "directional",
+      "cycle": "moon",
+      "color": "#aac8ff",
+      "intensity": 0.22,
+      "angle": 270,
+      "elevation": 48,
+      "softness": 0.5,
+      "shadows": true
+    },
+    {
+      "id": "lantern-light-1",
+      "type": "point",
+      "instance": "lantern-1",
+      "anchor": "flame",
+      "color": "#ffb060",
+      "intensity": 1.2,
+      "radius": 150,
+      "softness": 0.5,
+      "flicker": 0.12,
+      "time": "night",
+      "shadows": false
+    },
+    {
+      "id": "lantern-light-2",
+      "type": "point",
+      "instance": "lantern-2",
+      "anchor": "flame",
+      "color": "#ffb060",
+      "intensity": 1.7,
+      "radius": 175,
+      "softness": 0.5,
+      "flicker": 0.12,
+      "time": "night",
+      "shadows": true
+    },
+    {
+      "id": "lantern-light-3",
+      "type": "point",
+      "instance": "lantern-3",
+      "anchor": "flame",
+      "color": "#ffb060",
+      "intensity": 1.4,
+      "radius": 165,
+      "softness": 0.5,
+      "flicker": 0.12,
+      "time": "night",
+      "shadows": true
+    },
+    {
+      "id": "lantern-light-4",
+      "type": "point",
+      "instance": "lantern-4",
+      "anchor": "flame",
+      "color": "#ffb060",
+      "intensity": 0.8,
+      "radius": 80,
+      "softness": 0.5,
+      "flicker": 0.12,
+      "time": "night",
+      "shadows": false
+    },
+    {
+      "id": "street-warmth",
+      "type": "point",
+      "instance": "stalls",
+      "anchor": "lantern-stall-5",
+      "color": "#ffae6a",
+      "intensity": 0.9,
+      "radius": 240,
+      "softness": 0.45,
+      "flicker": 0.06,
+      "time": "night",
+      "side": "front",
+      "affects": [
+        "hero"
+      ]
+    },
+    {
+      "id": "window-left",
+      "type": "point",
+      "instance": "stalls",
+      "anchor": "window-left",
+      "color": "#f8cd86",
+      "intensity": 1,
+      "radius": 60,
+      "softness": 0.45,
+      "flicker": 0.06,
+      "time": "night"
+    },
+    {
+      "id": "window-middle",
+      "type": "point",
+      "instance": "stalls",
+      "anchor": "window-middle",
+      "color": "#efc283",
+      "intensity": 0.9,
+      "radius": 54,
+      "softness": 0.45,
+      "flicker": 0.06,
+      "time": "night"
+    },
+    {
+      "id": "window-right",
+      "type": "point",
+      "instance": "stalls",
+      "anchor": "window-right",
+      "color": "#f8cd86",
+      "intensity": 1.1,
+      "radius": 68,
+      "softness": 0.45,
+      "flicker": 0.06,
+      "time": "night"
+    },
+    {
+      "id": "row-left",
+      "type": "point",
+      "instance": "stalls",
+      "anchor": "lantern-stall-2",
+      "color": "#f2552f",
+      "intensity": 0.8,
+      "radius": 60,
+      "softness": 0.45,
+      "flicker": 0.06,
+      "time": "night"
+    },
+    {
+      "id": "row-right",
+      "type": "point",
+      "instance": "stalls",
+      "anchor": "lantern-stall-5",
+      "color": "#f2552f",
+      "intensity": 0.7,
+      "radius": 60,
+      "softness": 0.45,
+      "flicker": 0.06,
+      "time": "night"
+    },
+    {
+      "id": "column-right",
+      "type": "point",
+      "instance": "stalls",
+      "anchor": "lantern-right",
+      "color": "#f25d35",
+      "intensity": 1.1,
+      "radius": 60,
+      "softness": 0.45,
+      "flicker": 0.06,
+      "time": "night"
+    }
+  ],
+  "post": {
+    "halo": 0.9,
+    "vignette": 0.12,
+    "rim": 0.9,
+    "shadowStrength": 1,
+    "shadowSoftness": 0.2
+  }
+}

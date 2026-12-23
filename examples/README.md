@@ -1,5 +1,7 @@
 # Examples
 
+The example for Godot is a project of its own in [`godot/`](../godot/README.md).
+
 Three scenes live in [`shared/`](shared):
 
 | Scene        | Shows                                                                                              | Files                                                                   |

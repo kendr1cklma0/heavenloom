@@ -1,13 +1,14 @@
 # Using Heavenloom with a game engine
 
-Heavenloom is JavaScript and draws into a canvas. How well it fits depends on whether your engine can run JavaScript and use that canvas as a texture.
+Heavenloom itself is JavaScript and draws into a canvas, so it fits engines that run JavaScript and can use that canvas as a texture. For Godot there is a separate version written in its own language.
 
 | Engine                                               | How                                                                                                                                      |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | React Native, Expo, React on the web                 | Directly, with `HeavenloomCanvas`. See the [tutorial](tutorial.md)                                                                       |
 | Phaser                                               | Live, as a texture. Tried with Phaser 3.90, see below                                                                                    |
 | PixiJS and engines built on it, such as RPG Maker MZ | The same idea should work, because they also run JavaScript and accept a canvas as a texture. Not tried yet                              |
-| Godot, Unity, GameMaker                              | Not live. There is no plugin, and the shaders would have to be ported. You can render pictures ahead of time and use them as backgrounds |
+| Godot 4                                              | Live, with an experimental addon. See [Heavenloom for Godot](../godot/README.md)                                                         |
+| Unity, GameMaker                                     | Not live. There is no plugin, and the shaders would have to be ported. You can render pictures ahead of time and use them as backgrounds |
 
 ## Phaser
 

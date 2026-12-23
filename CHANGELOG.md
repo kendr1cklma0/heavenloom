@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Heavenloom for Godot 4: an experimental addon that opens the same scenes. See `godot/`.
+
 ## 0.1.0
 
 First public release.

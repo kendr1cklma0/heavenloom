@@ -16,6 +16,8 @@ _The lanterns sway in both versions. With Heavenloom, their light moves with the
 
 **New here? [Light your first scene](docs/tutorial.md)**, step by step with a picture for each step.
 
+**Making a game in Godot?** An experimental [addon](godot/README.md) opens the same scenes there.
+
 Both scenes run in the browser, with a slider for the hour and a switch that turns the lighting off: see [`examples`](examples).
 
 > **Alpha.** The scene format is versioned and old scenes are tested to keep their pixels, but function names may still change before 1.0.
@@ -169,12 +171,13 @@ Heavenloom lights one framed scene, such as a room, a street, a battle backdrop 
 - 255 visible sprites and layers per scene.
 - Sizes are in pixels and sprites scale by whole numbers.
 
-| Platform | Status                                        |
-| -------- | --------------------------------------------- |
-| Web      | Works, needs WebGL                            |
-| iOS      | Works with React Native Skia and Reanimated 4 |
-| Android  | Not tested                                    |
-| Node     | Works, CPU rendering                          |
+| Platform | Status                                                             |
+| -------- | ------------------------------------------------------------------ |
+| Web      | Works, needs WebGL                                                 |
+| iOS      | Works with React Native Skia and Reanimated 4                      |
+| Android  | Not tested                                                         |
+| Node     | Works, CPU rendering                                               |
+| Godot 4  | Experimental, see [what is missing](godot/README.md#not-there-yet) |
 
 ## Contributing
 
